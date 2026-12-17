@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pronunciation Coach — Speak English clearly</title>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#12b5a6"><link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <meta name="description" content="Pronunciation Coach: practise tricky sounds, read aloud, rehearse interviews and track 30 days of progress. Tips in English and Marathi.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var s=JSON.parse(localStorage.getItem("pc.settings.v1")||"{}");document.documentElement.dataset.theme=s.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
@@ -169,6 +170,15 @@ svg.chart{width:100%;height:auto;display:block}
 footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:99px;font-size:14px;transition:.4s;z-index:50;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.aipill{font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--muted);white-space:nowrap}.aipill.on{background:var(--ok-bg);color:var(--ok-fg);border-color:transparent}
+@media(max-width:520px){.aipill{display:none}}
+.wave.lvl i{animation:none!important;transition:height .08s}
+.sl{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;font-size:13px;margin:6px 0;max-width:100%}
+.mini{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.mini input{flex:1;min-width:140px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;font-size:13px}
+.fix{background:var(--bg);border-radius:12px;padding:9px 12px;margin:6px 0;font-size:13.5px}.fix s{color:var(--coral)}.fix b{color:var(--ok-fg)}.fix small{display:block;color:var(--muted)}
+.box2{background:var(--teal-l);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px}.box2 small{display:block;font-weight:700;color:var(--teal-d);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+audio{width:100%;height:36px;margin-top:10px}
+button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
@@ -177,7 +187,7 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px;border
 <nav class="top"><div class="wrap">
   <a href="#" class="logo"><i>🎙</i>Pronunciation Coach</a>
   <div class="links"><a href="#studio">Practice</a><a href="#features">Features</a><a href="#progress">My progress</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div>
-  <div class="navr"><button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button><a href="#studio" class="btn pri sm">Start free</a></div>
+  <div class="navr"><span class="aipill" id="aiPill" role="status">…</span><button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button><a href="#studio" class="btn pri sm">Start free</a></div>
 </div></nav>
 
 <header class="hero" id="hero"><div class="wrap">
@@ -201,10 +211,10 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px;border
 </div></header>
 
 <section id="studio"><div class="wrap">
-  <div class="sec-h reveal"><span class="eyebrow">Practice studio</span><h2>Five ways to practise. One friendly coach.</h2><p>Pick a mode, tap the mic, speak, tap again to stop. Every finished session is saved to your 30-day history. Tip: press <b>R</b> to start/stop recording.</p></div>
+  <div class="sec-h reveal"><span class="eyebrow">Practice studio</span><h2>Six ways to practise. One friendly coach.</h2><p>Pick a mode, tap the mic, speak, tap again to stop. Every finished session is saved to your 30-day history. Tip: press <b>R</b> to start/stop recording.</p></div>
   <div class="studio reveal" id="studioBox">
     <div class="tabs" id="tabs">
-      <button data-m="drill" class="on">🔤 Sound Drills</button><button data-m="read">📖 Read Aloud</button><button data-m="interview">💼 Interview</button><button data-m="analyze">📊 Analyze</button><button data-m="talk">💬 Free Talk</button>
+      <button data-m="drill" class="on">🔤 Sound Drills</button><button data-m="read">📖 Read Aloud</button><button data-m="interview">💼 Interview</button><button data-m="analyze">📊 Analyze</button><button data-m="talk">💬 Free Talk</button><button data-m="review">🔁 Review</button>
       <select id="lang" aria-label="Accent for recognition"><option value="en-IN">🇮🇳 Indian English</option><option value="en-US">🇺🇸 US English</option><option value="en-GB">🇬🇧 UK English</option></select>
     </div>
     <div class="panel">
@@ -222,7 +232,12 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px;border
     <div class="fcard reveal"><div class="ic" style="background:var(--amber-l)">⏱️</div><h3>Pace & filler tracking</h3><p>Words per minute, pace score and filler words (um, actually, basically) counted from what you really said.</p></div>
     <div class="fcard reveal"><div class="ic" style="background:var(--coral-l)">💼</div><h3>Mock interviews</h3><p>Rotating questions, STAR-structure checks and a scorecard. Great for campus placements.</p></div>
     <div class="fcard reveal"><div class="ic" style="background:var(--teal-l)">📅</div><h3>30-day history</h3><p>Heatmap, score trend, weak words and every session — saved on your device, auto-deleted after 30 days. Export as JSON or CSV.</p></div>
-    <div class="fcard reveal"><div class="ic" style="background:var(--violet-l)">🧠</div><h3>AI coaching (Groq-ready)</h3><p>Grammar feedback and smarter conversation replies switch on as soon as the Groq backend is connected.</p></div>
+    <div class="fcard reveal"><div class="ic" style="background:var(--violet-l)">🧠</div><h3>AI grammar &amp; level</h3><p>Corrections shown as “wrong → right”, a natural rewrite and an estimated CEFR level (A1–C2) after every Analyze session.</p></div>
+    <div class="fcard reveal"><div class="ic" style="background:var(--amber-l)">✨</div><h3>Unlimited AI drills</h3><p>Generate fresh practice sentences for any sound, or type your own sentence and drill it.</p></div>
+    <div class="fcard reveal"><div class="ic" style="background:var(--coral-l)">🎭</div><h3>Role-play scenarios</h3><p>HR interview, shopping, phone call or group discussion. The coach stays in character and corrects one thing at a time.</p></div>
+    <div class="fcard reveal"><div class="ic" style="background:var(--teal-l)">🔁</div><h3>Smart weak-word review</h3><p>Words you miss are collected automatically. Say them correctly and they leave your list.</p></div>
+    <div class="fcard reveal"><div class="ic" style="background:var(--violet-l)">🎧</div><h3>Hear yourself</h3><p>Play back your own recording right after feedback and compare it with the model voice. A live mic meter shows you are being heard.</p></div>
+    <div class="fcard reveal"><div class="ic" style="background:var(--amber-l)">📲</div><h3>Install as an app</h3><p>Works on your phone home screen and keeps the practice studio available offline.</p></div>
   </div>
 </div></section>
 
@@ -266,6 +281,9 @@ footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px;border
   <details><summary>Do I need to pay?</summary><p>No. The project is free to use.</p></details>
   <details><summary>Which browser works best?</summary><p>Chrome or Edge, with microphone permission allowed. Other browsers show a demo result that is not saved.</p></details>
   <details><summary>Will I lose my history if I clear browser data?</summary><p>Yes — it is stored only on this device. Use Export JSON / CSV in the history section to keep a copy.</p></details>
+  <details><summary>Does it work without internet or the AI?</summary><p>Yes. If the backend or Groq key is missing the studio switches to offline mode: drills, read aloud, STAR checks, review and progress all still work. AI grammar, interview feedback, generated sentences and smart role-play turn on automatically when the backend is connected.</p></details>
+  <details><summary>Can I install it on my phone?</summary><p>Open the site in Chrome and choose “Add to Home screen” or “Install app”.</p></details>
+  <details><summary>Is my recording stored?</summary><p>Recordings stay in your browser for playback and are discarded when you leave the page. They are only uploaded to the transcription service when the AI backend is on, and are not saved on the server.</p></details>
 </div></section>
 
 <footer>Pronunciation Coach · by Ramchandra Mahapankar · TY.B.Sc CS</footer>
@@ -285,7 +303,7 @@ const API={
   async transcribe(blob,lang){const f=new FormData();f.append("audio",blob,"speech.webm");f.append("lang",lang);const r=await fetch(CONFIG.BACKEND_URL+"/api/transcribe",{method:"POST",body:f});if(!r.ok)throw new Error("transcribe");return r.json()},
   async coach(p){const r=await fetch(CONFIG.BACKEND_URL+"/api/coach",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});if(!r.ok)throw new Error("coach");return r.json()}
 };
-const hasAI=()=>!!CONFIG.BACKEND_URL;
+let AI_OK=false;const hasAI=()=>AI_OK;
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -347,8 +365,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(
    SPEECH ENGINE
    ============================================================ */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function capture(max,onInt){
-  let final="",confs=[],ended=false,t0=Date.now(),rec=null,mr=null,chunks=[],stream=null,err=null,sim=false,res;
+function capture(max,onInt,onLvl){
+  let lvT=null,ac=null,final="",confs=[],ended=false,t0=Date.now(),rec=null,mr=null,chunks=[],stream=null,err=null,sim=false,res;
   const done=new Promise(r=>res=r);
   const timer=setTimeout(()=>stop(),max*1000);
   async function stop(){
@@ -357,13 +375,16 @@ function capture(max,onInt){
     if(rec)waits.push(new Promise(r=>{rec.onend=r;try{rec.stop()}catch{r()}setTimeout(r,1500)}));
     if(mr&&mr.state!=="inactive")waits.push(new Promise(r=>{mr.onstop=r;mr.stop()}));
     await Promise.all(waits);
+    clearInterval(lvT);try{ac&&ac.close()}catch{}
     if(stream)stream.getTracks().forEach(t=>t.stop());
     const blob=chunks.length?new Blob(chunks,{type:(mr&&mr.mimeType)||"audio/webm"}):null;
     res({text:final.trim(),secs:Math.max(1,(Date.now()-t0)/1000),conf:confs.length?confs.reduce((a,b)=>a+b,0)/confs.length:null,blob,sim,err});
   }
   (async()=>{
-    if(CONFIG.BACKEND_URL&&navigator.mediaDevices&&window.MediaRecorder){
-      try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.start()}catch{err="mic"}}
+    if(navigator.mediaDevices&&window.MediaRecorder){
+      try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.start()}catch{err="mic"}
+      if(stream&&onLvl){try{ac=new(window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=256;ac.createMediaStreamSource(stream).connect(an);const buf=new Uint8Array(an.fftSize);
+        lvT=setInterval(()=>{an.getByteTimeDomainData(buf);let q=0;for(const v of buf){const x=(v-128)/128;q+=x*x}onLvl(Math.min(1,Math.sqrt(q/buf.length)*4))},70)}catch{}}}
     if(SR){
       rec=new SR();rec.lang=SET.lang||"en-IN";rec.continuous=true;rec.interimResults=true;
       rec.onresult=e=>{let it="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
@@ -372,22 +393,25 @@ function capture(max,onInt){
       rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){err="mic";stop()}else if(e.error==="network"){err="network";stop()}};
       rec.onend=()=>{if(!ended){try{rec.start()}catch{}}};
       try{rec.start()}catch{}
-    }else if(!CONFIG.BACKEND_URL)sim=true;
+    }else if(!hasAI())sim=true;
   })();
   return{done,stop};
 }
 let CUR=null;
+function level(ui,v){const w=ui.wave;w.classList.add("lvl");const k=[...w.children];for(let i=0;i<k.length-1;i++)k[i].style.height=k[i+1].style.height||"10px";k[k.length-1].style.height=(8+v*44).toFixed(0)+"px"}
+let PB=null;
+function addPlayback(c){if(!c.blob)return;if(PB)URL.revokeObjectURL(PB);PB=URL.createObjectURL(c.blob);const r=$("#right .result");r&&r.insertAdjacentHTML("beforeend",`<div class="box2"><small>🎧 Hear yourself</small>Compare your recording with the model voice.<audio controls src="${PB}"></audio></div>`)}
 async function toggleRec(ui){
   if(CUR){if(CUR.ui===ui)CUR.stop();else toast("Finish the current recording first");return}
   if(ui.busy)return;
   ui.mic.classList.add("rec");ui.wave.classList.add("live");ui.live.textContent="";
   let t=0;ui.st.textContent="Listening… tap to stop";
   const tm=setInterval(()=>ui.st.textContent=`Listening… ${++t}s · tap to stop`,1000);
-  const h=capture(ui.max,txt=>ui.live.textContent="“"+txt+"”");
+  const h=capture(ui.max,txt=>ui.live.textContent="“"+txt+"”",v=>level(ui,v));
   CUR={ui,stop:h.stop};
   const c=await h.done;
   clearInterval(tm);CUR=null;
-  ui.mic.classList.remove("rec");ui.mic.classList.add("busy");ui.wave.classList.remove("live");ui.st.textContent="Analysing…";
+  ui.mic.classList.remove("rec");ui.mic.classList.add("busy");ui.wave.classList.remove("live","lvl");[...ui.wave.children].forEach(i=>i.style.height="");ui.st.textContent="Analysing…";
   if(ui.dead)return;
   ui.busy=true;
   try{await ui.onDone(c)}catch(e){console.error(e);toast("Something went wrong — please try again")}
@@ -431,16 +455,19 @@ const FB={S:["Start by setting the scene: when and where was this?","प्र�
  A:["Say what YOU did, step by step, using 'I'.","तुम्ही स्वतः नेमके काय केले ते सांगा."],R:["Finish with the result — what changed because of your work?","निकाल सांगायला विसरू नका."]};
 
 /* ---------- content ---------- */
-const DRILLS=[{k:"v / w",t:"Very few visitors went to the village well."},{k:"th",t:"I think Thursday is the third day of the month."},{k:"s / sh",t:"She sells sea shells on the sea shore."},{k:"r",t:"Rory ran around the red rock road."}];
+const DRILLS=[{k:"v / w",t:"Very few visitors went to the village well."},{k:"th",t:"I think Thursday is the third day of the month."},{k:"s / sh",t:"She sells sea shells on the sea shore."},{k:"r",t:"Rory ran around the red rock road."},
+ {k:"v / w",t:"We would value a wonderful view of the western valley."},{k:"th",t:"Those three thin brothers thanked the author."},{k:"s / sh",t:"The shy shopkeeper wished she had sold more shirts."},{k:"r / l",t:"Larry really likes red and yellow lorries."}];
+const STARTER=["very","water","think","three","world","really","vision","believe","thirty","would","village","clothes"];
 const PASSAGES=["Every morning I take the bus to college. I meet my friends near the library, and we talk about the day.",
  "Technology is changing the way we learn. Students can now watch lessons online and practise with friends from different cities.",
  "Yesterday, our team presented a project on water conservation. The judges asked thoughtful questions, and we answered with confidence."];
 const QS=["Describe a time you worked in a team.","Describe a project you are proud of.","Tell me about a challenge you overcame.","Why should we hire you?"];
 const TOPICS=["Describe your daily routine.","Talk about a person who inspired you.","Describe a festival you love."];
 const FOLLOW=[["What did you enjoy most about it?","तुम्हाला सर्वात जास्त काय आवडले ते सांगा."],["Can you describe it in more detail?","अजून थोडे तपशीलवार सांगा."],["How did that make you feel?","तुम्हाला काय वाटले ते एका वाक्यात सांगा."],["What will you do next?","पुढे काय करणार ते सांगा (I will…)."]];
-const MODES={drill:["🔤","Sound Drill","Drill"],read:["📖","Read Aloud","Read"],interview:["💼","Interview","Interview"],analyze:["📊","Analyze","Analyze"],talk:["💬","Free Talk","Talk"]};
-const MCOL={drill:"var(--teal)",read:"var(--violet)",interview:"var(--coral)",analyze:"var(--amber)",talk:"var(--green)"};
-const MAX={drill:12,read:45,interview:120,analyze:90,talk:25};
+const MODES={drill:["🔤","Sound Drill","Drill"],read:["📖","Read Aloud","Read"],interview:["💼","Interview","Interview"],analyze:["📊","Analyze","Analyze"],talk:["💬","Free Talk","Talk"],review:["🔁","Review","Review"]};
+const SCEN={casual:["💬 Casual chat","Tell me what you did today."],hr:["💼 HR interview","Good morning! Please introduce yourself."],shop:["🛒 Shopping","Hello! How can I help you today?"],phone:["📞 Phone call","Thank you for calling. How may I help you?"],gd:["👥 Group discussion","Topic: Is social media good for students? Share your view."]};
+const MCOL={drill:"var(--teal)",read:"var(--violet)",interview:"var(--coral)",analyze:"var(--amber)",talk:"var(--green)",review:"#0aa3c2"};
+const MAX={drill:12,read:45,interview:120,analyze:90,talk:25,review:15};
 const SIM={interview:"When I was in my second year of college I worked on a project with my team. My task was to build the website. I designed the pages and tested them. Actually the result was we won the first prize.",
  analyze:"Um every day I wake up early and like I go for a walk. Then I have breakfast and actually I read the news. After that I go to college and meet my friends.",
  talk:"I went to the market today and bought some vegetables."};
@@ -460,7 +487,8 @@ const BADGES=[
  {id:"roll",i:"🔥",n:"On a Roll",d:"3-day streak",t:()=>streak()>=3},
  {id:"smooth",i:"🧈",n:"Smooth Talker",d:"Analyze 30+ words with ≤2 fillers per 100",t:s=>s.mode==="analyze"&&s.words>=30&&s.fillers<=2},
  {id:"star",i:"⭐",n:"STAR Student",d:"Hit all 4 STAR parts in an interview",t:s=>s.mode==="interview"&&s.star===4},
- {id:"explore",i:"🧭",n:"Explorer",d:"Try all 5 modes",t:()=>Object.keys(PROF.modes).length>=5},
+ {id:"comeback",i:"🔁",n:"Comeback",d:"Score 80%+ in a Review",t:s=>s.mode==="review"&&s.score>=80},
+ {id:"explore",i:"🧭",n:"Explorer",d:"Try 5 different modes",t:()=>Object.keys(PROF.modes).length>=5},
  {id:"ded",i:"🏅",n:"Dedicated",d:"7-day streak",t:()=>streak()>=7}];
 function saveSession(s){
   HIST.push(s);persistHist();
@@ -473,7 +501,7 @@ function afterSave(s){const g=saveSession(s);toast(`+${g.xp} XP`+(g.badges.lengt
 /* ============================================================
    STUDIO
    ============================================================ */
-const S={m:"drill",d:0,p:0,q:0,tp:0,mr:SET.mr!==false,slow:false,chat:[]};
+const S={m:"drill",d:0,p:0,q:0,tp:0,mr:SET.mr!==false,slow:false,chat:[],sc:SCEN[SET.sc]?SET.sc:"casual"};
 let UI=null;
 const empty=(t,s)=>`<div class="empty"><div><div style="font-size:42px">🎙️</div><b>${t}</b>${s}</div></div>`;
 const ring=p=>`<div class="ring" style="--p:0"><div data-count="${p}" data-suf="%">0%</div></div><small class="rl">understood</small>`;
@@ -484,15 +512,18 @@ const listen=t=>`<div class="row2"><button class="chip" data-say="${esc(t)}">�
 function left(){
   if(UI)UI.dead=true;
   const L=$("#left");let h="";
-  if(S.m==="drill"){const d=DRILLS[S.d],tp=TIPS[d.k];
-    h=`<div class="chips">${DRILLS.map((x,i)=>`<button class="chip ${i===S.d?"on":""}" data-d="${i}">${x.k}</button>`).join("")}</div>
+  if(S.m==="drill"){const d=DRILLS[S.d],tp=TIPS[d.k]||{en:"Say it slowly, one clear word at a time.",mr:"हळू, एक एक शब्द स्पष्ट बोला."};
+    h=`<div class="chips">${DRILLS.map((x,i)=>`<button class="chip ${i===S.d?"on":""}" data-d="${i}">${x.ai?"✨ ":x.k==="custom"?"✏️ ":""}${x.k==="custom"?"My sentence":x.k}</button>`).join("")}</div>
     <div class="prompt"><small>Say this sentence</small><div class="big">${d.t}</div></div>${listen(d.t)}<p class="tip">💡 ${tp.en}</p>${S.mr?`<p class="tip mr">${tp.mr}</p>`:""}
-    <label class="toggle" style="margin-top:8px"><input type="checkbox" id="mrT" ${S.mr?"checked":""}> Show Marathi tips</label>`;
+    <label class="toggle" style="margin-top:8px"><input type="checkbox" id="mrT" ${S.mr?"checked":""}> Show Marathi tips</label>
+    <div class="mini"><button class="chip" id="gen">✨ AI sentences for ${TIPS[d.k]?d.k:"v / w"}</button></div><div class="mini"><input id="cust" placeholder="Or type your own sentence…" maxlength="120" aria-label="Your own sentence"><button class="chip" id="custGo">Practise</button></div>`;
   }else if(S.m==="read")h=`<div class="chips">${PASSAGES.map((_,i)=>`<button class="chip ${i===S.p?"on":""}" data-p="${i}">Passage ${i+1}</button>`).join("")}</div>
     <div class="prompt"><small>Read aloud</small><div class="big" style="font-size:18px;line-height:1.6">${PASSAGES[S.p]}</div></div>${listen(PASSAGES[S.p])}<p class="tip">Read at a natural pace. You'll get accuracy, speed and a pace score.</p>`;
   else if(S.m==="interview")h=`<div class="prompt"><small>Question ${S.q+1} of ${QS.length}</small><div class="big">${QS[S.q]}</div></div><p class="tip">💡 Tell it as a story: <b>S</b>ituation, <b>T</b>ask, <b>A</b>ction, <b>R</b>esult.</p><button class="chip" id="nq">🔀 Next question</button>`;
   else if(S.m==="analyze")h=`<div class="prompt"><small>Speak for 30–90 seconds about</small><div class="big">${TOPICS[S.tp]}</div></div><p class="tip">You'll get measured pace, fillers and word variety.${hasAI()?"":" Grammar feedback unlocks when the AI backend is connected."}</p><button class="chip" id="nt">🔀 New topic</button>`;
-  else h=`<div class="prompt"><small>Free talk</small><div class="big">Tell me what you did today.</div></div><p class="tip">Speak or type. The coach replies in text with a Marathi tip.</p>`;
+  else if(S.m==="review"){const w=reviewWords(),mine=weakList().length>0;
+    h=`<div class="prompt"><small>${mine?"Your weak words":"Starter words"}</small><div class="big">${w.join(" · ")}</div></div><div class="row2">${w.map(x=>`<button class="chip" data-say="${esc(x)}">🔊 ${esc(x)}</button>`).join("")}</div><p class="tip">${mine?"Picked from your last 30 days. Say each word clearly with a short pause between words. Words you get right leave the list.":"No mistakes logged yet, so here are common trouble words. Finish a few drills and this list becomes personal."}</p>`}
+  else{const sc=SCEN[S.sc];h=`<div class="prompt"><small>Role-play · ${sc[0]}</small><div class="big">${sc[1]}</div></div><select class="sl" id="scSel" aria-label="Scenario">${Object.entries(SCEN).map(([k,v])=>`<option value="${k}" ${k===S.sc?"selected":""}>${v[0]}</option>`).join("")}</select><p class="tip">Speak or type. The coach replies in role and gives one tip${S.mr?" (with Marathi)":""}.</p>`}
   h+=`<div class="wave" id="w" style="margin-top:12px">${bars(22)}</div><button class="mic" id="m" aria-label="Record">${MIC}</button><div class="status" id="st">Tap the mic to start</div><div class="live" id="live" aria-live="polite"></div>`;
   L.innerHTML=h;
   $$("#left [data-d]").forEach(b=>b.onclick=()=>{S.d=+b.dataset.d;render()});
@@ -501,9 +532,37 @@ function left(){
   $("#slowT")&&($("#slowT").onchange=e=>S.slow=e.target.checked);
   $("#nq")&&($("#nq").onclick=()=>{S.q=(S.q+1)%QS.length;render()});
   $("#nt")&&($("#nt").onclick=()=>{S.tp=(S.tp+1)%TOPICS.length;render()});
+  $("#gen")&&($("#gen").onclick=genDrills);$("#custGo")&&($("#custGo").onclick=addCustom);$("#cust")&&($("#cust").onkeydown=e=>{if(e.key==="Enter")addCustom()});
+  $("#scSel")&&($("#scSel").onchange=e=>{S.sc=e.target.value;SET.sc=S.sc;saveSet();S.chat=[];render()});
   UI={mic:$("#m"),wave:$("#w"),st:$("#st"),live:$("#live"),max:MAX[S.m],onDone:handle};
   const u=UI;u.mic.onclick=()=>toggleRec(u);
 }
+
+function weakList(){const last={},cnt={};HIST.forEach(h=>(h.missed||[]).forEach(w=>{cnt[w]=(cnt[w]||0)+1;last[w]=Math.max(last[w]||0,h.ts)}));
+  const m=PROF.mastered||{};return Object.keys(cnt).filter(w=>!(m[w]&&m[w]>last[w])).sort((a,b)=>cnt[b]-cnt[a]).slice(0,6)}
+const reviewWords=()=>{const w=weakList();if(w.length)return w;const m=PROF.mastered||{},f=STARTER.filter(x=>!m[x]);return(f.length>=3?f:STARTER).slice(0,6)};
+function trimDrills(){while(DRILLS.length>24){const i=DRILLS.findIndex(x=>x.ai||x.k==="custom");if(i<0)break;DRILLS.splice(i,1)}}
+async function genDrills(){const d=DRILLS[S.d],k=TIPS[d.k]?d.k:"v / w",b=$("#gen"),lab="✨ AI sentences for "+k;b.disabled=true;b.textContent="Generating…";
+  let list=null;if(hasAI()){try{list=(await API.coach({mode:"drillgen",focus:k})).sentences}catch{}}
+  if(!list||!list.length){toast(hasAI()?"AI is busy — please try again in a moment":"AI sentences need the backend. Built-in sentences are shown.");b.disabled=false;b.textContent=lab;return}
+  for(let i=DRILLS.length-1;i>=0;i--)if(DRILLS[i].ai&&DRILLS[i].k===k)DRILLS.splice(i,1);
+  const first=DRILLS.length;list.forEach(t=>DRILLS.push({k,t,ai:true}));trimDrills();S.d=Math.min(first,DRILLS.length-list.length);render();toast(list.length+" new sentences ready")}
+function addCustom(){const v=$("#cust").value.trim().replace(/\s+/g," ");if(wc(v)<3)return toast("Type at least 3 words");DRILLS.push({k:"custom",t:v});trimDrills();S.d=DRILLS.length-1;render()}
+function aiBlock(a){if(!a||!a.feedback)return"";return`<div class="box2"><small>AI feedback${a.score?" · "+a.score+"/100":""}</small>${esc(a.feedback)}${a.tip?`<br><b>💡 ${esc(a.tip)}</b>`:""}</div>${a.improved?`<div class="box2"><small>A stronger version</small>${esc(a.improved)}<div class="acts" style="justify-content:flex-start"><button class="chip" data-say="${esc(a.improved)}">🔊 Listen</button></div></div>`:""}`}
+function analyzeAI(r){if(!r)return"";let h="";
+  if(r.level)h+=`<div class="pillrow"><span class="pill v">Estimated level · ${esc(r.level)}</span></div>`;
+  if((r.corrections||[]).length)h+=`<h3 style="font-size:15px;margin:12px 0 4px">Fix these</h3>`+r.corrections.map(c=>`<div class="fix"><s>${esc(c.wrong)}</s> → <b>${esc(c.right)}</b>${c.why?`<small>${esc(c.why)}</small>`:""}</div>`).join("");
+  else if(typeof r.grammar==="number"&&r.grammar>=90)h+=`<p class="tip">✅ No grammar mistakes found.</p>`;
+  if(r.rewrite)h+=`<div class="box2"><small>Natural rewrite</small>${esc(r.rewrite)}<div class="acts" style="justify-content:flex-start"><button class="chip" data-say="${esc(r.rewrite)}">🔊 Listen</button></div></div>`;
+  return h}
+function aReview(c){const ref=reviewWords(),al=align(ref,norm(c.text)),missed=[];
+  if(!c.sim)PROF.mastered=PROF.mastered||{};
+  al.forEach((x,i)=>{if(x.ok){if(!c.sim)PROF.mastered[ref[i]]=Date.now()}else missed.push(ref[i])});if(!c.sim)persistProf();
+  const acc=Math.round(100*(ref.length-missed.length)/ref.length),head=acc===100?"All clear — these words are mastered! 🎉":acc>=60?"Good progress — a few left":"Keep at it — try each word slowly";
+  const h=ring(acc)+`<div class="head">${head}</div><div class="words">${ref.map((w,i)=>`<span class="pill ${al[i].ok?"y":"n"}" title="${al[i].ok?"":"heard: "+esc(al[i].h||"(nothing)")}">${esc(w)}</span>`).join("")}</div>
+  ${missed.length?`<p class="tip">Still tricky: ${missed.map(w=>`<button class="pill n" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join(" ")}</p>`:""}
+  <div class="acts"><button class="btn sec sm" data-say="${esc(ref.join(", "))}">🔊 Listen again</button><button class="btn pri sm" id="nxt">${missed.length?"Try again →":"New words →"}</button></div>`;
+  return{html:h,sess:{label:"Review · "+ref.length+" words",score:acc,missed,words:ref.length}}}
 
 function paintResult(html,extra=""){
   $("#right").innerHTML=`<div class="result">${html}${extra}</div>`;
@@ -521,11 +580,11 @@ async function handle(c){
   await finalize(c);
   if(c.err==="mic"){toast("Microphone is blocked. Allow it from the browser's address bar.");return}
   if(c.err==="network"&&!c.text){toast("Speech service unreachable. Check your internet connection.");return}
-  if(c.sim)c.text=S.m==="drill"?simText(DRILLS[S.d].t):S.m==="read"?simText(PASSAGES[S.p]):SIM[S.m];
+  if(c.sim)c.text=S.m==="drill"?simText(DRILLS[S.d].t):S.m==="read"?simText(PASSAGES[S.p]):S.m==="review"?simText(reviewWords().join(" ")):SIM[S.m];
   if(!c.text){$("#right").innerHTML=empty("We didn't hear anything","Check your microphone, speak a little closer and try again.");return}
   if(S.m==="talk"){await talkSend(c.text,true,c);return}
-  const out=await ({drill:aDrill,read:aRead,interview:aInterview,analyze:aAnalyze})[S.m](c);
-  paintResult(out.html,c.sim?DEMO_NOTE:"");
+  const out=await ({drill:aDrill,read:aRead,interview:aInterview,analyze:aAnalyze,review:aReview})[S.m](c);
+  paintResult(out.html,c.sim?DEMO_NOTE:"");addPlayback(c);
   $$("#right #nxt").forEach(b=>b.onclick=()=>{S.d=(S.d+1)%DRILLS.length;render()});
   if(!c.sim)afterSave({id:uid(),ts:Date.now(),mode:S.m,text:c.text.slice(0,400),...out.sess});
 }
@@ -552,30 +611,31 @@ function aRead(c){
   ${missed.length?`<p class="tip">Practise: ${[...new Set(missed)].slice(0,8).map(w=>`<button class="pill n" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join(" ")}</p>`:`<p class="tip">🎉 Every word matched!</p>`}`;
   return{html:h,sess:{label:"Read Aloud · Passage "+(S.p+1),score:acc,wpm,missed:[...new Set(missed)],words:ref.length}};
 }
-function aInterview(c){
+async function aInterview(c){
   const n=wc(c.text),wpm=Math.round(n/(c.secs/60)),f=fillers(c.text),fpc=n?+(f.total*100/n).toFixed(1):0;
   const hit={};for(const k in STAR)hit[k]=STAR[k].test(c.text);
-  const star=Object.values(hit).filter(Boolean).length,score=Math.round(star/4*60+fluency(wpm,fpc)*.4);
+  const star=Object.values(hit).filter(Boolean).length;let score=Math.round(star/4*60+fluency(wpm,fpc)*.4),ai=null;
+  if(hasAI()&&n>=8){try{ai=await API.coach({mode:"interview",text:c.text,question:QS[S.q]});if(ai&&ai.score>0)score=Math.round((score+ai.score)/2)}catch{}}
   const miss=["S","T","A","R"].find(k=>!hit[k]),names={S:"Situation",T:"Task",A:"Action",R:"Result"};
   let fb=miss?FB[miss]:["Excellent structure! Now keep polishing your pace and cut fillers.","छान रचना! आता गती आणि ‘um’ कमी करा."];
   if(n<30)fb=["That was short — aim for 60+ words with one clear example.","उत्तर थोडे मोठे द्या आणि एक उदाहरण सांगा."];
   const h=`<div class="stats">${stat(wpm,"words / min")}${stat(f.total,"fillers")}${stat(star*25,"STAR","%")}</div>
   <div class="pillrow">${["S","T","A","R"].map(k=>`<span class="pill ${hit[k]?"y":"n"}">${hit[k]?"✓":"✗"} ${names[k]}</span>`).join("")}</div>
   <div class="bub c">${fb[0]}${S.mr?`<span class="mr">${fb[1]}</span>`:""}</div>`;
-  return{html:h,sess:{label:"Interview · "+QS[S.q].replace(/\.$/,""),score,wpm,fillers:fpc,words:n,star}};
+  return{html:h+aiBlock(ai),sess:{label:"Interview · "+QS[S.q].replace(/\.$/,""),score,wpm,fillers:fpc,words:n,star}};
 }
 async function aAnalyze(c){
   const w=norm(c.text),n=w.length,wpm=Math.round(n/(c.secs/60)),f=fillers(c.text),fpc=n?+(f.total*100/n).toFixed(1):0;
   const variety=n?Math.round(new Set(w).size*100/n):0,flu=fluency(wpm,fpc),voc=clamp(Math.round(variety*1.3)),clar=c.conf?Math.round(c.conf*100):null;
-  let gram=null;if(hasAI()){try{const r=await API.coach({mode:"analyze",text:c.text});if(typeof r.grammar==="number")gram=clamp(Math.round(r.grammar))}catch{}}
+  let gram=null,ar=null;if(hasAI()){try{const r=await API.coach({mode:"analyze",text:c.text});if(typeof r.grammar==="number"){gram=clamp(Math.round(r.grammar));ar=r}}catch{}}
   const parts=[flu,voc,clar,gram].filter(x=>x!=null),score=Math.round(parts.reduce((a,b)=>a+b,0)/parts.length);
   const tip=fpc>3?["Replace fillers with a short pause.","‘um’ किंवा ‘like’ ऐवजी थोडा थांबा."]:wpm<100?["Try to speak a little faster and keep ideas flowing.","थोडे वेगाने बोला."]:wpm>170?["Slow down a little so every word is clear.","थोडे हळू बोला."]:["Great pace and control!","उत्तम गती!"];
   const h=`<div class="stats">${stat(wpm,"words / min")}${stat(fpc,"fillers / 100")}${stat(variety,"variety","%")}</div>
   <div class="bars">${bar("Fluency",flu,"var(--teal)")}${bar("Vocabulary",voc,"var(--amber)")}${clar!=null?bar("Clarity",clar,"var(--violet)"):""}${gram!=null?bar("Grammar",gram,"var(--green)"):`<div class="row lock"><span>Grammar</span><div class="track"></div><b>AI</b></div>`}</div>
   ${f.total?`<div class="pillrow">${Object.entries(f.cnt).map(([k,v])=>`<span class="pill f">${esc(k)} ×${v}</span>`).join("")}</div>`:`<p class="tip">🎉 No filler words detected.</p>`}
   <p class="tip">💡 ${tip[0]}</p>${S.mr?`<p class="tip mr">${tip[1]}</p>`:""}${n<15?`<p class="tip">Speak for longer (30+ words) for a more reliable analysis.</p>`:""}
-  ${gram==null?`<p class="tip">Grammar feedback unlocks when the AI backend is connected.</p>`:""}`;
-  return{html:h,sess:{label:"Analyze · "+TOPICS[S.tp].replace(/\.$/,""),score,wpm,fillers:fpc,words:n}};
+  ${gram==null?`<p class="tip">Grammar feedback unlocks when the AI backend is connected.</p>`:""}${analyzeAI(ar)}`;
+  return{html:h,sess:{label:"Analyze · "+TOPICS[S.tp].replace(/\.$/,""),score,wpm,fillers:fpc,words:n,level:ar&&ar.level||undefined}};
 }
 
 /* ---------- free talk ---------- */
@@ -593,19 +653,19 @@ async function talkSend(text,spoken,c){
   if(!$("#chatlog"))chatShell();
   S.chat.push({r:"u",t:text});drawChat(true);
   let rep=null;
-  if(hasAI()){try{rep=await API.coach({mode:"talk",text,history:S.chat.slice(-8)})}catch{}}
+  if(hasAI()){try{rep=await API.coach({mode:"talk",text,history:S.chat.slice(-8),scenario:S.sc})}catch{}}
   if(!rep||!rep.reply){const n=S.chat.filter(x=>x.r==="c").length,f=FOLLOW[n%FOLLOW.length];rep={reply:(wc(text)<4?"Try a longer sentence. ":"Nice! ")+f[0],tip:f[1]}}
   S.chat.push({r:"c",t:rep.reply,mr:rep.tip});drawChat();
   if(c&&c.sim){$("#chatlog").insertAdjacentHTML("beforeend",DEMO_NOTE);return}
   if(spoken&&c){const n=wc(text),wpm=Math.round(n/(c.secs/60)),f=fillers(text);
-    afterSave({id:uid(),ts:Date.now(),mode:"talk",label:"Free Talk",score:null,wpm,fillers:n?+(f.total*100/n).toFixed(1):0,words:n,text:text.slice(0,400)})}
+    afterSave({id:uid(),ts:Date.now(),mode:"talk",label:"Talk · "+SCEN[S.sc][0].replace(/^\S+\s/,""),score:null,wpm,fillers:n?+(f.total*100/n).toFixed(1):0,words:n,text:text.slice(0,400)})}
 }
 
 function render(){
   if(CUR)CUR.stop();
   $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.m));
   left();
-  if(S.m==="talk"&&S.chat.length)chatShell();else $("#right").innerHTML=empty("Your feedback appears here","Tap the mic and speak.");
+  if(S.m==="talk"){if(!S.chat.length)S.chat=[{r:"c",t:SCEN[S.sc][1]}];chatShell()}else $("#right").innerHTML=empty("Your feedback appears here","Tap the mic and speak.");
 }
 $("#tabs").onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(m){S.m=m;render()}};
 $("#lang").value=SET.lang||"en-IN";
@@ -687,7 +747,7 @@ function renderList(){
   $("#hlist").innerHTML=l.slice(0,40).map(h=>{const m=MODES[h.mode];
     const cls=h.score==null?"":h.score>=80?"y":h.score>=60?"f":"n";
     return`<details class="hi"><summary><span class="hm">${m[0]}</span><span class="ht"><b>${esc(h.label||m[1])}${h.demo?' <span class="pill v">demo</span>':""}</b><small>${fmtDate(h.ts)}</small></span>${h.score!=null?`<span class="pill ${cls}">${h.score}%</span>`:""}</summary>
-    <div class="hb"><q>${esc(h.text||"—")}</q>${h.wpm?`${h.wpm} words/min`:""}${h.fillers!=null?` · ${h.fillers} fillers/100 words`:""}${h.words?` · ${h.words} words`:""}
+    <div class="hb"><q>${esc(h.text||"—")}</q>${h.wpm?`${h.wpm} words/min`:""}${h.fillers!=null?` · ${h.fillers} fillers/100 words`:""}${h.words?` · ${h.words} words`:""}${h.level?` · level ${esc(h.level)}`:""}
     ${(h.missed||[]).length?`<div class="pillrow">${h.missed.map(w=>`<button class="pill n" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join("")}</div>`:""}
     <div style="margin-top:8px"><button class="btn danger sm" data-del="${h.id}">Delete this session</button></div></div></details>`}).join("");
 }
@@ -733,6 +793,10 @@ $("#rform").onsubmit=e=>{e.preventDefault();MY.push({n:$("#rname").value.trim(),
 
 /* ---------- init ---------- */
 loadHist();render();renderDash();
+async function checkAI(){try{const r=await fetch(CONFIG.BACKEND_URL+"/api/health",{cache:"no-store"});const j=await r.json();AI_OK=!!(j&&j.ok&&j.ai)}catch{AI_OK=false}
+  const p=$("#aiPill");p.className="aipill"+(AI_OK?" on":"");p.textContent=AI_OK?"🧠 AI on":"📴 Offline mode";if(!CUR&&!UI.busy)render()}
+checkAI();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}
 </script>
 </body>
 </html>
